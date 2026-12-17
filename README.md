@@ -2,9 +2,6 @@
 
 Nền tảng thương mại điện tử e-voucher đa đối tác (Multi-partner E-Voucher Marketplace), kết nối **Khách hàng (`CUSTOMER`)**, **Đối tác (`PARTNER`)**, **Nhân viên chi nhánh (`PARTNER_STAFF`)** và **Quản trị viên (`ADMIN`)** với quy trình khép kín từ phát hành chiến dịch, tìm kiếm thông minh, giữ chỗ tồn kho, thanh toán đa cổng (**Stripe, PayPal, ZaloPay, MoMo**) đến xác minh & đổi mã tại điểm bán.
 
-- **Live Demo**: `[TODO: Thêm link demo tại đây]`
-- **Figma Wireframes**: `[TODO: Thêm link Figma tại đây]`
-
 ---
 
 ## 1. Sơ đồ Tổng quan Hệ thống
