@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="bpmn-purchase" name="BPMN - Luồng Mua Voucher">
+    <mxGraphModel dx="1800" dy="1354" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool_buy" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=30;horizontalStack=0;html=1;fontStyle=1;fontSize=14;" value="Quy trình Mua Voucher (Order → Reservation → Payment → Issue Code)" vertex="1">
+          <mxGeometry height="760" width="2160" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_cust" parent="pool_buy" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#eff6ff;strokeColor=#93c5fd;fontStyle=1;" value="Customer" vertex="1">
+          <mxGeometry height="170" width="2130" x="30" as="geometry" />
+        </mxCell>
+        <mxCell id="start_buy" parent="lane_cust" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#bbf7d0;strokeColor=#16a34a;fontStyle=1;" value="Bắt đầu&#xa;Checkout" vertex="1">
+          <mxGeometry height="50" width="50" x="40" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="t_submit_order" parent="lane_cust" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;" value="Chọn cổng thanh toán&#xa;&amp; Đặt hàng" vertex="1">
+          <mxGeometry height="60" width="130" x="130" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pay_pg" parent="lane_cust" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;" value="Thực hiện thanh toán&#xa;trên cổng" vertex="1">
+          <mxGeometry height="60" width="140" x="790" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="end_cust_fail" parent="lane_cust" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#fecaca;strokeColor=#dc2626;strokeWidth=3;" value="Nhận thông báo&#xa;lỗi / hủy" vertex="1">
+          <mxGeometry height="50" width="50" x="340" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="end_cust_ok" parent="lane_cust" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#bbf7d0;strokeColor=#16a34a;strokeWidth=3;" value="Nhận mã trong&#xa;Ví / Email" vertex="1">
+          <mxGeometry height="50" width="50" x="1990" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sys" parent="pool_buy" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#f8fafc;strokeColor=#cbd5e1;fontStyle=1;" value="Hệ thống&#xa;(Order &amp; Inventory)" vertex="1">
+          <mxGeometry height="390" width="2130" x="30" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="t_check_stock" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" value="Khóa dòng &amp; Kiểm tra&#xa;trạng thái bán + tồn kho" vertex="1">
+          <mxGeometry height="60" width="150" x="120" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_stock" parent="lane_sys" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;" value="Đủ hàng &amp;&#xa;Đang mở bán?" vertex="1">
+          <mxGeometry height="80" width="100" x="315" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reserve" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" value="Tăng reservedStock,&#xa;tạo Order (PENDING) &amp;&#xa;Reservation (15 phút)" vertex="1">
+          <mxGeometry height="60" width="160" x="460" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="t_create_pay" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" value="Tạo PaymentTransaction&#xa;(idempotencyKey)" vertex="1">
+          <mxGeometry height="55" width="160" x="670" y="42.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_verify_wh" parent="lane_sys" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;" value="Chữ ký &amp; Số tiền&#xa;hợp lệ? (Chưa xử lý?)" vertex="1">
+          <mxGeometry height="90" width="120" x="1090" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_pay_result" parent="lane_sys" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;" value="Kết quả&#xa;thanh toán?" vertex="1">
+          <mxGeometry height="80" width="100" x="1301" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t_release" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1f2;strokeColor=#e11d48;" value="Giải phóng Reservation&#xa;(RELEASED / EXPIRED) &amp;&#xa;Giảm reservedStock" vertex="1">
+          <mxGeometry height="65" width="160" x="1271" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="t_finalize" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;" value="Chốt PAID/CONFIRMED,&#xa;COMMITTED reservation,&#xa;tăng soldQuantity" vertex="1">
+          <mxGeometry height="65" width="160" x="1520" y="147.5" as="geometry" />
+        </mxCell>
+        <mxCell id="t_issue" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;" value="Phát hành VoucherCode&#xa;&amp; Gửi Email (hoặc Gift)" vertex="1">
+          <mxGeometry height="60" width="160" x="1780" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="end_sys_fail" parent="lane_sys" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#fecaca;strokeColor=#dc2626;strokeWidth=3;" value="Đơn FAILED /&#xa;CANCELLED" vertex="1">
+          <mxGeometry height="50" width="50" x="1660" y="297.5" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_pg" parent="pool_buy" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#f5f3ff;strokeColor=#c4b5fd;fontStyle=1;" value="Payment Gateways&#xa;(Stripe, PayPal, ZaloPay, MoMo)" vertex="1">
+          <mxGeometry height="200" width="2130" x="30" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pg_process" parent="lane_pg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7c3aed;" value="Xử lý thanh toán&#xa;&amp; Gửi Webhook / IPN" vertex="1">
+          <mxGeometry height="60" width="150" x="913" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="pool_buy" source="start_buy" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="t_submit_order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="pool_buy" source="t_submit_order" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="t_check_stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="pool_buy" source="t_check_stock" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="gw_stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="pool_buy" source="gw_stock" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="end_cust_fail" value="Không">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="pool_buy" source="gw_stock" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="t_reserve" value="Có">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="pool_buy" source="t_reserve" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="t_create_pay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="pool_buy" source="t_create_pay" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="t_pay_pg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="80" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f8" edge="1" parent="pool_buy" source="t_pay_pg" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="t_pg_process">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" edge="1" parent="pool_buy" source="t_pg_process" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="gw_verify_wh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" edge="1" parent="pool_buy" source="gw_verify_wh" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="gw_pay_result" value="Hợp lệ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" edge="1" parent="pool_buy" source="gw_pay_result" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="t_finalize" value="Thành công">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" edge="1" parent="pool_buy" source="t_finalize" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="t_issue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" edge="1" parent="pool_buy" source="t_issue" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="end_cust_ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f14" edge="1" parent="pool_buy" source="gw_pay_result" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="t_release" value="Thất bại / Hủy / Hết hạn 15p">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15" edge="1" parent="pool_buy" source="t_release" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="end_sys_fail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,113 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="bpmn-redeem" name="BPMN - Luồng Đổi Voucher">
+    <mxGraphModel dx="2160" dy="1625" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1350" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool_redeem" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=30;horizontalStack=0;html=1;fontStyle=1;fontSize=14;" value="Quy trình Xác minh &amp; Đổi Voucher tại Chi nhánh" vertex="1">
+          <mxGeometry height="620" width="1710" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_r_cust" parent="pool_redeem" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#eff6ff;strokeColor=#93c5fd;fontStyle=1;" value="Customer" vertex="1">
+          <mxGeometry height="140" width="1680" x="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r_start" parent="lane_r_cust" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#bbf7d0;strokeColor=#16a34a;fontStyle=1;" value="Xuất trình&#xa;QR / Mã" vertex="1">
+          <mxGeometry height="50" width="50" x="40" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_end_ok_cust" parent="lane_r_cust" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#bbf7d0;strokeColor=#16a34a;strokeWidth=3;" value="Sử dụng&#xa;ưu đãi" vertex="1">
+          <mxGeometry height="50" width="50" x="1570" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="RaiR_XHg10Z0lvVwfTZg-1" parent="lane_r_cust" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#fecaca;strokeColor=#dc2626;strokeWidth=3;" value="Nhận thông báo từ chối" vertex="1">
+          <mxGeometry height="50" width="50" x="1305" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_r_staff" parent="pool_redeem" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#fefce8;strokeColor=#fde047;fontStyle=1;" value="Partner Staff /&#xa;Partner" vertex="1">
+          <mxGeometry height="160" width="1680" x="30" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="r_scan" parent="lane_r_staff" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ca8a04;" value="Quét QR / Nhập mã&#xa;(/partner/redeem)" vertex="1">
+          <mxGeometry height="60" width="140" x="120" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="r_confirm" parent="lane_r_staff" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ca8a04;" value="Xác nhận đổi mã&#xa;(POST /vouchers/redeem)" vertex="1">
+          <mxGeometry height="60" width="150" x="460" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="RaiR_XHg10Z0lvVwfTZg-2" parent="lane_r_staff" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1f2;strokeColor=#e11d48;" value="Thông báo từ chối&lt;br&gt;(nêu rõ lý do)" vertex="1">
+          <mxGeometry height="55" width="140" x="1260" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_r_sys" parent="pool_redeem" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#f8fafc;strokeColor=#cbd5e1;fontStyle=1;" value="Hệ thống&#xa;(Redemption)" vertex="1">
+          <mxGeometry height="320" width="1680" x="30" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="r_verify" parent="lane_r_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" value="Verify mã, quyền đối tác&#xa;&amp; chi nhánh áp dụng" vertex="1">
+          <mxGeometry height="60" width="150" x="260" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r_lock" parent="lane_r_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" value="Khóa dòng VoucherCode&#xa;(SELECT FOR UPDATE)" vertex="1">
+          <mxGeometry height="60" width="150" x="625" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r_gw_branch" parent="lane_r_sys" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;" value="Đúng Partner &amp;&#xa;Chi nhánh áp dụng?" vertex="1">
+          <mxGeometry height="90" width="110" x="875" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="r_gw_status" parent="lane_r_sys" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;" value="Còn hạn, chưa dùng&#xa;hết lượt &amp; không khóa?" vertex="1">
+          <mxGeometry height="90" width="120" x="1103" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="r_update_expired" parent="lane_r_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1f2;strokeColor=#e11d48;" value="Nếu quá hạn: cập nhật&#xa;status = EXPIRED" vertex="1">
+          <mxGeometry height="55" width="140" x="1093" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="rf1" edge="1" parent="pool_redeem" source="r_start" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="r_scan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rf2" edge="1" parent="pool_redeem" source="r_scan" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="r_verify">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rf3" edge="1" parent="pool_redeem" source="r_verify" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="r_confirm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rf4" edge="1" parent="pool_redeem" source="r_confirm" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="r_lock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rf5" edge="1" parent="pool_redeem" source="r_lock" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="r_gw_branch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rf6" edge="1" parent="pool_redeem" source="r_gw_branch" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="r_gw_status" value="Đúng">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rf8" edge="1" parent="pool_redeem" source="r_gw_status" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="r_update_expired" value="Không hợp lệ / Hết hạn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rf7" edge="1" parent="pool_redeem" source="r_gw_branch" style="html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="RaiR_XHg10Z0lvVwfTZg-2" value="Sai">
+          <mxGeometry relative="1" x="0.0552" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="217.5" />
+            </Array>
+            <mxPoint x="1230" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rf9" edge="1" parent="pool_redeem" source="r_update_expired" style="edgeStyle=orthogonalEdgeStyle;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1360" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RaiR_XHg10Z0lvVwfTZg-3" edge="1" parent="pool_redeem" source="RaiR_XHg10Z0lvVwfTZg-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="RaiR_XHg10Z0lvVwfTZg-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_commit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;" value="Ghi VoucherUsageLog &amp;&#xa;Cập nhật USED / AVAILABLE" vertex="1">
+          <mxGeometry height="60" width="170" x="1430" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="rf10" edge="1" parent="1" source="r_gw_status" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="r_commit" value="Hợp lệ">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1213" y="585" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rf11" edge="1" parent="1" source="r_commit" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="r_end_ok_cust">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1515" y="105" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
